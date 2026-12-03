@@ -1,4 +1,4 @@
-# Laporan Praktik Kerja Lapangan CIHOPRINTSHOP
+# Laporan Magang CIHOPRINTSHOP
 
 Website laporan kegiatan magang peserta didik XI RPL SMKN 20 Jakarta di CIHOPRINTSHOP, untuk periode 2 Oktober–30 November 2026.
 
