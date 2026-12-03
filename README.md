@@ -1,35 +1,49 @@
-# Laporan Magang CIHOPRINTSHOP
+# Laporan Praktik Kerja Lapangan CIHOPRINTSHOP
 
-Website laporan Praktik Kerja Lapangan SMKN 20 Jakarta untuk periode 2 Oktober–30 November 2026.
+Website laporan kegiatan magang peserta didik XI RPL SMKN 20 Jakarta di CIHOPRINTSHOP, untuk periode 2 Oktober–30 November 2026.
 
-## Menjalankan website
+## Isi website
 
-Buka `html\laporan.html` langsung di browser, atau gunakan Live Server di VS Code. Seluruh bagian perusahaan, jurnal, dokumentasi, dan profil anggota berada di satu halaman panjang. Gunakan scroll untuk membaca berurutan; navbar dan daftar isi akan melompat ke bagian terkait. Tidak diperlukan instalasi paket atau proses build.
+- **Beranda** — layar pembuka CIHO, informasi singkat laporan, navbar, dan daftar isi.
+- **Biodata CIHOPRINTSHOP** — profil perusahaan, alamat, layanan, visi, dan misi.
+- **Daily Activity** — jurnal 60 tanggal untuk masing-masing dari lima anggota, dilengkapi pencarian serta filter bulan dan status.
+- **Dokumentasi** — galeri foto dengan tampilan lightbox dan video kegiatan magang.
+- **Tentang Kami** — profil, kompetensi, dan divisi lima peserta magang.
+- **Kesimpulan** — rangkuman pengalaman kegiatan magang.
 
-Website menggunakan gambar portofolio CIHOPRINTSHOP dan font Google Fonts, jadi koneksi internet diperlukan untuk memuat aset tersebut. Fitur jurnal dan tata letak halaman tetap tersedia saat dibuka secara lokal.
+## Menjalankan secara lokal
 
-## Berkas proyek
+1. Buka folder proyek di Visual Studio Code.
+2. Jalankan ekstensi **Live Server**.
+3. Buka `html/laporan.html` dengan Live Server.
 
-- `html\laporan.html` — satu halaman lengkap berisi seluruh bagian laporan.
-- `css\laporan.css` — gaya, tema, tata letak responsif, dan aturan cetak.
-- `js\laporan.js` — interaksi jurnal, galeri, tema, dan navigasi.
-- `assets\foto-kelompok-magang.png` — foto kelompok untuk latar bagian beranda.
-- `README.md` — panduan penggunaan dan pengisian laporan.
+Halaman juga dapat dibuka langsung di browser, tetapi Live Server lebih disarankan agar pemuatan modul animasi dan aset eksternal berjalan dengan baik. Proyek ini tidak memerlukan instalasi npm atau proses build.
 
-## Sebelum dikumpulkan
+## Fitur dan interaksi
 
-1. Isi NIS/NISN, kompetensi, tools, pengalaman, dan foto profil untuk kelima anggota. Lengkapi juga alamat perusahaan serta nama dan jabatan pembimbing.
-2. Pilih tab anggota 1–5. Masing-masing memiliki 60 tanggal jurnal (300 total) dari 2 Oktober–30 November. Uraian Riki Saputra Anwar sudah diisikan berdasarkan kegiatan yang diberikan; lengkapi atau ubah jurnal anggota lainnya dengan mengklik tanggal dan mengisi pekerjaan hari itu saja. Isian tersimpan otomatis di browser yang sama.
-3. Galeri awal menampilkan 10 gambar referensi portofolio perusahaan, bukan foto bukti kegiatan. Pilih minimal 10 foto kegiatan asli melalui tombol **Pilih foto kegiatan**. Foto dan profil yang dipilih hanya dipratinjau di browser; untuk menyimpannya dalam proyek, masukkan file gambar ke folder proyek dan perbarui sumber gambar di `js\laporan.js` atau `html\laporan.html`.
-4. Pilih video dokumentasi magang melalui tombol **Pilih video dokumentasi**. Video hanya dipratinjau secara lokal di browser; tambahkan file ke proyek dan perbarui sumbernya agar ikut tersimpan saat website dipublikasikan.
-5. Tambahkan tautan website yang sudah dipublikasikan dan tangkapan layar desktop, mobile, serta empat menu utama jika diminta sekolah.
+- Navigasi antarbagian, termasuk menu Beranda, daftar isi, dan tombol kembali ke atas.
+- Jurnal dengan tab anggota, pencarian tanggal/deskripsi, filter bulan, dan filter status.
+- Tema gelap dan terang; preferensi tema disimpan di browser.
+- Animasi judul saat discroll dengan GSAP dan ScrollTrigger, animasi card dengan Motion, serta smooth scroll dengan Lenis.
+- Animasi dihentikan jika pengaturan perangkat memilih **Reduce Motion**.
+- Galeri foto yang dapat dibuka dalam lightbox, serta pemutar video dengan kontrol.
+- Tata letak responsif untuk desktop dan perangkat seluler.
 
-## Fitur
+## Struktur proyek
 
-- Navigasi responsif dan penanda menu aktif.
-- Pencarian jurnal dan filter bulan Oktober/November.
-- Lima tab jurnal terpisah dengan 60 tanggal per anggota; klik tanggal untuk membuka deskripsi pekerjaan hari itu. Progres tersimpan otomatis di browser yang digunakan.
-- Galeri foto dengan tampilan lightbox.
-- Tema gelap/terang yang mengingat preferensi browser.
-- Tombol kembali ke atas dan cetak laporan.
-- Unggah dan pratinjau video langsung dari perangkat.
+- [`html/laporan.html`](html/laporan.html) — struktur halaman dan konten laporan.
+- [`css/laporan.css`](css/laporan.css) — tampilan, tema, responsivitas, dan animasi CSS.
+- [`js/laporan.js`](js/laporan.js) — data jurnal dan interaksi halaman.
+- [`assets/`](assets/) — logo, foto profil, foto dokumentasi, gambar layanan, dan video magang.
+
+## Mengelola konten
+
+- **Jurnal:** data kegiatan awal berada di `js/laporan.js`. Periksa deskripsi setiap anggota sebelum laporan digunakan. Data jurnal yang disimpan di `localStorage` hanya tersedia di browser dan perangkat yang sama.
+- **Galeri foto:** daftar foto awal ditentukan di `galleryImages` pada `js/laporan.js`. Foto yang dipilih melalui tombol **Pilih foto kegiatan** hanya menjadi pratinjau sementara; untuk menyimpannya di proyek, tambahkan berkas ke `assets/` dan masukkan ke daftar tersebut.
+- **Foto profil:** pemilihan foto melalui halaman juga hanya menjadi pratinjau sementara. Untuk mengganti foto secara permanen, simpan berkas di `assets/` lalu ubah sumber gambar anggota di `html/laporan.html`.
+- **Video:** video dokumentasi saat ini dimuat dari `assets/video-dokumentasi-magang.mp4`. Ganti berkas atau perbarui elemen `<source>` di `html/laporan.html` jika ingin memakai video lain.
+- **Profil:** pastikan nama, NIS/NISN, divisi, kompetensi, alamat perusahaan, dan pembimbing sudah benar.
+
+## Koneksi internet
+
+Gambar dan video di folder `assets/` disimpan bersama proyek. Google Fonts, animasi GSAP/ScrollTrigger/Lenis/Motion, serta sebagian gambar dan logo perusahaan dimuat dari layanan eksternal, sehingga koneksi internet diperlukan untuk mendapatkan tampilan dan animasi secara lengkap.
