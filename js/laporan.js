@@ -1,5 +1,4 @@
 const activityList = document.querySelector("#activity-list");
-let currentVideoUrl = null;
 let galleryImageUrls = [];
 let currentImageIndex = 0;
 const memberPhotoUrls = new Map();
@@ -222,6 +221,71 @@ const wisnuActivityDescriptions = [
 const defaultWisnuEntries = Object.fromEntries(
   wisnuActivityDescriptions.map((description, index) => [index + 1, { description }])
 );
+const atharActivityDescriptions = [
+  "Pengenalan tempat magang.",
+  "Merancang dan membuat kerangka website CIHOPRINTSHOP serta mempelajari penggunaan beberapa mesin yang ada.",
+  "Mendesain dan melanjutkan pengerjaan pembuatan website.",
+  "Libur/off.",
+  "Melakukan proses laminasi dan cutting ID card.",
+  "Melanjutkan proses cutting ID card dan pembuatan website, serta membantu membuat banner.",
+  "Mengerjakan dan menyelesaikan orderan customer berupa voucher atau kupon.",
+  "Libur/off.",
+  "Membuat konten promosi dan mengeditnya.",
+  "Belajar menggunakan mesin indoor dan mengerjakan pembuatan spanduk.",
+  "Membuat konten promosi dan mengedit konten tersebut.",
+  "Membuat spanduk dan banner.",
+  "Melanjutkan pembuatan website dan aplikasi CIHO.",
+  "Libur/off.",
+  "Melanjutkan pembuatan aplikasi CIHO dan membuat ID card.",
+  "Belajar menggunakan mesin DTF dan melanjutkan pembuatan aplikasi CIHO.",
+  "Melanjutkan pembuatan aplikasi.",
+  "Mencetak banner dan membuat konten promosi.",
+  "Membuat video, mencetak banner, melakukan shiming, dan melanjutkan pembuatan aplikasi.",
+  "Libur/off.",
+  "Membagikan brosur, melanjutkan pembuatan aplikasi, dan melakukan cutting.",
+  "Melanjutkan pembuatan aplikasi serta mengoperasikan mesin DTF dan UV, lalu mencoba mesin press.",
+  "Melanjutkan pembuatan aplikasi.",
+  "Mengerjakan spanduk dan shiming.",
+  "Mengerjakan spanduk, shiming, serta cutting stiker A3.",
+  "Melanjutkan pembuatan aplikasi.",
+  "Melanjutkan desain website dan mempelajari mesin outdoor.",
+  "Melakukan cutting ID card dan melanjutkan pembuatan aplikasi.",
+  "Libur/off.",
+  "Melanjutkan pembuatan aplikasi serta melakukan laminasi banner.",
+  "Mengerjakan kegiatan voucher dan melakukan git push codingan serta desain untuk aplikasi.",
+  "Mencoba menggunakan mesin A3 sekaligus mencetak brosur dan kartu nama pada mesin tersebut.",
+  "Membuat konten promosi dan melanjutkan melakukan push aplikasi CIHO.",
+  "Belajar menggunakan mesin A3, mencetak stiker pada mesin tersebut, serta melakukan laminasi dua sisi pada stiker.",
+  "Mengerjakan banner dengan mesin outdoor dan membuat custom tumbler menggunakan UV print.",
+  "Libur/off.",
+  "Mencoba membuat stiker dan melakukan proses cutting dengan menggunakan mesin cutting plotter.",
+  "Libur/off.",
+  "Melakukan promosi toko dan mencetak banner.",
+  "Melakukan promosi toko.",
+  "Mencoba mengedit stiker dan membuat konten untuk media sosial toko.",
+  "Izin ke sekolah untuk tes psikotes.",
+  "Melakukan cutting amplop dan membentuk amplop tersebut, serta cutting stiker A3.",
+  "Libur/off.",
+  "Membuat spanduk dan shimming.",
+  "Mencetak amplop dengan menggunakan mesin A3.",
+  "Izin mengikuti tes ABM di sekolah.",
+  "Melakukan cutting tempat crayon, membentuknya, dan cutting kartu ucapan.",
+  "Mencoba membuat stiker menggunakan mesin A3 serta memperdalam penggunaan mesin cutting.",
+  "Membuat spanduk dan shimming, serta melakukan print A3.",
+  "Libur/off.",
+  "Melakukan cutting A3.",
+  "Mencetak A3 dan membuat mini bag.",
+  "Mencetak banner dan cutting stiker A3.",
+  "Mencetak spanduk dan mencoba memperbaiki PC yang mengalami gangguan.",
+  "Libur/off.",
+  "Mencetak banner, melakukan shimming dan finishing banner, serta melakukan cutting ID card dan membuat lanyard.",
+  "Melakukan revisi website dan cutting stiker A3.",
+  "Melakukan cutting stiker dan mencoba menggunakan mesin A3 untuk fotokopi.",
+  "Mengadakan perpisahan dengan karyawan dan supervisor perusahaan."
+];
+const defaultAtharEntries = Object.fromEntries(
+  atharActivityDescriptions.map((description, index) => [index + 1, { description }])
+);
 const verdiActivityDescriptions = [
   "Pengenalan tempat.",
   "Merancang dan membuat kerangka website CIHO serta mengoperasikan mesin-mesin yang ada.",
@@ -292,6 +356,7 @@ let selectedStatus = "all";
 let selectedMember = 1;
 let journalData = {
   1: defaultLinggaEntries,
+  2: defaultAtharEntries,
   3: defaultRikiEntries,
   4: defaultVerdiEntries,
   5: defaultWisnuEntries
@@ -364,16 +429,14 @@ function renderActivities() {
 
   activityList.innerHTML = days.map(({ dayNumber, date, entry }) => {
     const completed = isComplete(entry);
-    return `<details class="activity-entry" data-day="${dayNumber}">
-      <summary>
+    return `<article class="activity-entry" data-day="${dayNumber}">
+      <div class="entry-header">
         <span class="entry-day">HARI ${String(dayNumber).padStart(2, "0")}</span>
         <span class="entry-date-label">${date.weekday}, ${date.day} ${date.month}</span>
         <span class="entry-completion${completed ? " is-complete" : ""}">${completed ? "Terisi" : "Belum diisi"}</span>
-      </summary>
-      <div class="entry-fields">
-        <label><span>Deskripsi pekerjaan</span><textarea data-field="description" rows="4" placeholder="Tuliskan pekerjaan yang dilakukan pada tanggal ini saja">${escapeHtml(entry.description || "")}</textarea></label>
       </div>
-    </details>`;
+      <p class="entry-description">${escapeHtml(entry.description || "Belum ada deskripsi pekerjaan.")}</p>
+    </article>`;
   }).join("");
 
   emptyState.hidden = days.length > 0;
@@ -385,18 +448,11 @@ function renderActivities() {
 function saveJournalData() {
   try {
     localStorage.setItem(journalStorageKey, JSON.stringify(journalData));
-    journalSaveStatus.textContent = "Perubahan tersimpan otomatis di browser ini.";
+    if (journalSaveStatus) journalSaveStatus.textContent = "Perubahan tersimpan otomatis di browser ini.";
   } catch (error) {
-    journalSaveStatus.textContent = "Penyimpanan browser gagal. Salin jurnal sebelum menutup halaman.";
+    if (journalSaveStatus) journalSaveStatus.textContent = "Penyimpanan browser gagal. Salin jurnal sebelum menutup halaman.";
     console.error("Jurnal tidak dapat disimpan ke penyimpanan browser.", error);
   }
-}
-
-function updateEntryCard(card, entry) {
-  const completionLabel = card.querySelector(".entry-completion");
-  const complete = isComplete(entry);
-  completionLabel.textContent = complete ? "Terisi" : "Belum diisi";
-  completionLabel.classList.toggle("is-complete", complete);
 }
 
 function mergeDefaultEntries(defaultEntries, savedEntries) {
@@ -428,6 +484,7 @@ try {
         ...journalData,
         ...parsedJournal,
         1: linggaEntries,
+        2: mergeDefaultEntries(defaultAtharEntries, parsedJournal[2]),
         3: mergeDefaultEntries(defaultRikiEntries, parsedJournal[3]),
         4: mergeDefaultEntries(defaultVerdiEntries, parsedJournal[4]),
         5: mergeDefaultEntries(defaultWisnuEntries, parsedJournal[5])
@@ -438,7 +495,7 @@ try {
     shouldPersistJournal = true;
   }
 } catch (error) {
-  journalSaveStatus.textContent = "Jurnal tersimpan sebelumnya tidak dapat dibaca.";
+  if (journalSaveStatus) journalSaveStatus.textContent = "Jurnal tersimpan sebelumnya tidak dapat dibaca.";
   console.error("Jurnal tersimpan tidak dapat dibaca dari browser.", error);
 }
 if (shouldPersistJournal) saveJournalData();
@@ -481,34 +538,6 @@ statusButtons.forEach((button) => {
 });
 searchInput.addEventListener("input", renderActivities);
 
-activityList.addEventListener("input", (event) => {
-  const field = event.target.dataset.field;
-  const card = event.target.closest(".activity-entry");
-  if (!field || !card) return;
-  const dayNumber = Number(card.dataset.day);
-  const memberEntries = getMemberEntries(selectedMember);
-  if (!memberEntries[dayNumber]) memberEntries[dayNumber] = {};
-  memberEntries[dayNumber][field] = event.target.value;
-  updateEntryCard(card, memberEntries[dayNumber]);
-  updateMemberProgress();
-  window.clearTimeout(journalSaveTimer);
-  journalSaveTimer = window.setTimeout(saveJournalData, 250);
-});
-
-activityList.addEventListener("change", (event) => {
-  if (!event.target.matches("[data-field]")) return;
-  const card = event.target.closest(".activity-entry");
-  if (!card) return;
-  const dayNumber = Number(card.dataset.day);
-  const entry = getMemberEntries(selectedMember)[dayNumber] || {};
-  const keyword = searchInput.value.trim().toLocaleLowerCase("id-ID");
-  card.hidden = !matchesActivityFilters(dayNumber, entry, keyword);
-  const visibleCount = activityList.querySelectorAll(".activity-entry:not([hidden])").length;
-  emptyState.hidden = visibleCount > 0;
-  const memberName = memberTabs.find((tab) => Number(tab.dataset.member) === selectedMember).dataset.memberName;
-  resultsCount.textContent = `Menampilkan ${visibleCount} dari 60 hari · ${memberName}`;
-});
-
 window.addEventListener("beforeunload", () => {
   window.clearTimeout(journalSaveTimer);
   saveJournalData();
@@ -519,15 +548,22 @@ renderActivities();
 
 const galleryImages = [
   { src: "../assets/foto-dokumentasi-kelompok.png", title: "Foto bersama peserta magang", category: "FOTO DOKUMENTASI" },
-  { src: "../assets/foto-magang-mesin-cetak.png", title: "Mesin cetak di tempat magang", category: "FOTO DOKUMENTASI" },
   { src: "../assets/foto-etalase-plakat-produk.png", title: "Etalase plakat dan produk custom", category: "PRODUK CUSTOM" },
   { src: "../assets/foto-magang-mengoperasikan-mesin.png", title: "Mengoperasikan mesin cetak", category: "FOTO DOKUMENTASI" },
   { src: "../assets/foto-magang-merakit-komputer.png", title: "Merakit komputer", category: "FOTO DOKUMENTASI" },
   { src: "../assets/foto-magang-pengemasan.png", title: "Mengemas produk cetak", category: "FOTO DOKUMENTASI" },
   { src: "../assets/foto-magang-pengerjaan-website.png", title: "Pengerjaan website perusahaan", category: "FOTO DOKUMENTASI" },
   { src: "../assets/foto-powerbank-custom.png", title: "Powerbank custom", category: "PRODUK CUSTOM" },
-  { src: "../assets/foto-mesin-fotokopi.png", title: "Mesin fotokopi digital", category: "FOTO DOKUMENTASI" },
-  { src: "../assets/foto-lanyard-custom.png", title: "Lanyard dan medali custom", category: "PRODUK CUSTOM" }
+  { src: "../assets/mesin-outdoor-ciho.png", title: "Mesin printer format lebar", category: "MESIN CETAK" },
+  { src: "../assets/mesin-cutting-rhinotec.png", title: "Mesin cutting sticker Rhinotec", category: "MESIN CETAK" },
+  { src: "../assets/mesin-epson-sc-f531-ciho.png", title: "Printer sublimasi Epson SureColor", category: "MESIN CETAK" },
+  { src: "../assets/mesin-nocai-flatbed-foto.png", title: "Mesin UV flatbed printer", category: "MESIN CETAK" },
+  { src: "../assets/mesin-hinode-dtf-ciho.png", title: "Printer DTF Hinode", category: "MESIN CETAK" },
+  { src: "../assets/mesin-laminasi-ciho.png", title: "Mesin heat press", category: "MESIN CETAK" },
+  { src: "../assets/printer-multifungsi.png", title: "Printer multifungsi", category: "MESIN CETAK" },
+  { src: "../assets/portofolio-jersey-kaos-baru.png", title: "Jersey dan kaos custom", category: "PRODUK CUSTOM" },
+  { src: "../assets/portofolio-lanyard-medali.png", title: "Lanyard dan medali event", category: "PRODUK CUSTOM" },
+  { src: "../assets/portofolio-tumbler-custom-baru.png", title: "Tumbler stainless custom", category: "PRODUK CUSTOM" }
 ];
 
 if (document.querySelector("#gallery-grid")) {
@@ -538,7 +574,7 @@ const lightboxCaption = document.querySelector("#lightbox-caption");
 
 function renderGallery() {
   galleryGrid.innerHTML = galleryImages.map((image, index) => `
-    <button class="gallery-item" type="button" data-image-index="${index}" aria-label="Perbesar foto: ${escapeHtml(image.title)}">
+    <button class="gallery-item${image.src.includes("foto-magang-pengerjaan-website") ? " gallery-item-website" : ""}" type="button" data-image-index="${index}" aria-label="Perbesar foto: ${escapeHtml(image.title)}">
       <img src="${escapeHtml(image.src)}" alt="${escapeHtml(image.title)} — ${escapeHtml(image.category)}" loading="lazy">
       <span class="gallery-overlay"><span><small>${escapeHtml(image.category)}</small>${escapeHtml(image.title)}</span><span class="gallery-expand" aria-hidden="true">↗</span></span>
     </button>`).join("");
@@ -560,7 +596,7 @@ document.querySelector("#photo-upload").addEventListener("change", (event) => {
   const photoStatus = document.querySelector("#photo-upload-status");
   if (files.length === 0) return;
   if (files.some((file) => !file.type.startsWith("image/"))) {
-    photoStatus.textContent = "File tidak valid. Pilih file gambar untuk dokumentasi.";
+    if (photoStatus) photoStatus.textContent = "File tidak valid. Pilih file gambar untuk dokumentasi.";
     event.target.value = "";
     return;
   }
@@ -572,9 +608,11 @@ document.querySelector("#photo-upload").addEventListener("change", (event) => {
     category: "FOTO DOKUMENTASI"
   })));
   renderGallery();
-  photoStatus.textContent = files.length >= 10
-    ? `${files.length} foto dipilih. Pastikan caption menjelaskan kegiatan yang terlihat.`
-    : `${files.length} foto dipilih; tambahkan minimal ${10 - files.length} foto lagi.`;
+  if (photoStatus) {
+    photoStatus.textContent = files.length >= 10
+      ? `${files.length} foto dipilih. Pastikan caption menjelaskan kegiatan yang terlihat.`
+      : `${files.length} foto dipilih; tambahkan minimal ${10 - files.length} foto lagi.`;
+  }
   event.target.value = "";
 });
 
@@ -625,7 +663,10 @@ document.querySelectorAll(".member-photo-input").forEach((input) => {
 const printButton = document.querySelector(".print-button");
 if (printButton) printButton.addEventListener("click", () => window.print());
 const backToTop = document.querySelector(".back-to-top");
-if (backToTop) backToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+if (backToTop) backToTop.addEventListener("click", () => {
+  if (window.siteLenis) window.siteLenis.scrollTo(0, { duration: 1.1 });
+  else window.scrollTo({ top: 0, behavior: "smooth" });
+});
 window.addEventListener("scroll", updateHeaderState, { passive: true });
 updateHeaderState();
 
@@ -690,27 +731,114 @@ if ("IntersectionObserver" in window && navSections.length > 0) {
   navSections.forEach(({ section }) => sectionObserver.observe(section));
 }
 
-const videoUpload = document.querySelector("#video-upload");
-if (videoUpload) videoUpload.addEventListener("change", (event) => {
-  const file = event.target.files[0];
-  const uploadStatus = document.querySelector("#upload-status");
-  if (!file) return;
-  if (!file.type.startsWith("video/")) {
-    uploadStatus.textContent = "File tidak dikenali sebagai video. Silakan pilih file video.";
-    event.target.value = "";
-    return;
+function splitHeadingWords(element) {
+  if (!element || element.dataset.wordsSplit === "true") return;
+  element.dataset.wordsSplit = "true";
+  const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+  const textNodes = [];
+  while (walker.nextNode()) {
+    if (walker.currentNode.textContent.trim()) textNodes.push(walker.currentNode);
   }
-  if (currentVideoUrl) URL.revokeObjectURL(currentVideoUrl);
-  currentVideoUrl = URL.createObjectURL(file);
-  const video = document.querySelector("#activity-video");
-  video.src = currentVideoUrl;
-  document.querySelector("#video-placeholder").hidden = true;
-  uploadStatus.textContent = `Video siap diputar: ${file.name}`;
-  video.load();
-  video.controls = true;
-});
+  textNodes.forEach((textNode) => {
+    const fragment = document.createDocumentFragment();
+    textNode.textContent.split(/(\s+)/).forEach((part) => {
+      if (!part) return;
+      if (/^\s+$/.test(part)) {
+        fragment.appendChild(document.createTextNode(part));
+        return;
+      }
+      const word = document.createElement("span");
+      word.className = "gsap-word";
+      word.textContent = part;
+      fragment.appendChild(word);
+    });
+    textNode.replaceWith(fragment);
+  });
+}
+
+function initPageAnimations() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  if (window.Lenis) {
+    const lenis = new window.Lenis({
+      duration: 1.05,
+      easing: (value) => 1 - Math.pow(1 - value, 4),
+      smoothWheel: true,
+      wheelMultiplier: .9,
+      touchMultiplier: 1.15
+    });
+    window.siteLenis = lenis;
+    lenis.on("scroll", () => {
+      if (window.ScrollTrigger) window.ScrollTrigger.update();
+    });
+    const lenisFrame = (time) => {
+      lenis.raf(time);
+      requestAnimationFrame(lenisFrame);
+    };
+    requestAnimationFrame(lenisFrame);
+
+    document.querySelectorAll('a[href^="#"]:not([href="#"])').forEach((link) => {
+      link.addEventListener("click", (event) => {
+        const target = document.querySelector(link.getAttribute("href"));
+        if (!target) return;
+        event.preventDefault();
+        lenis.scrollTo(target, { offset: -76, duration: 1.1 });
+      });
+    });
+  }
+
+  if (window.gsap && window.ScrollTrigger) {
+    window.gsap.registerPlugin(window.ScrollTrigger);
+    const headings = document.querySelectorAll(
+      ".hero h1, .page-title, .section-heading h2, .services-heading h2, .student-intro h1, .reflection-section h2"
+    );
+    headings.forEach((heading) => {
+      splitHeadingWords(heading);
+      const words = heading.querySelectorAll(".gsap-word");
+      window.gsap.from(words, {
+        y: 48,
+        opacity: 0,
+        rotationX: 18,
+        transformOrigin: "50% 100%",
+        duration: .72,
+        stagger: .045,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: heading,
+          start: "top 82%",
+          toggleActions: "play none none reverse"
+        }
+      });
+    });
+
+  }
+
+  import("https://cdn.jsdelivr.net/npm/motion@12.23.24/+esm")
+    .then(({ animate, inView }) => {
+      const cards = document.querySelectorAll(
+        ".page-link-card, .service-card, .member-card, .gallery-item, .vision-card, .mission-card"
+      );
+      cards.forEach((card) => {
+        card.style.willChange = "transform";
+        if (typeof inView === "function") {
+          inView(card, () => {
+            animate(card, { opacity: [0, 1], y: [24, 0] }, { duration: .55, easing: "ease-out" });
+          }, { amount: .18 });
+        }
+        card.addEventListener("mouseenter", () => {
+          animate(card, { y: -6, scale: 1.012 }, { duration: .22, easing: "ease-out" });
+        });
+        card.addEventListener("mouseleave", () => {
+          animate(card, { y: 0, scale: 1 }, { duration: .22, easing: "ease-out" });
+        });
+      });
+    })
+    .catch((error) => console.warn("Animasi Motion tidak dapat dimuat.", error));
+}
+
+initPageAnimations();
+
 window.addEventListener("beforeunload", () => {
-  if (currentVideoUrl) URL.revokeObjectURL(currentVideoUrl);
   galleryImageUrls.forEach((url) => URL.revokeObjectURL(url));
   memberPhotoUrls.forEach((url) => URL.revokeObjectURL(url));
 });

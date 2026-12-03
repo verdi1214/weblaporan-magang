@@ -9,18 +9,25 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/laporan.css?v=32">
-  <script src="../js/laporan.js?v=22" defer></script>
+  <link rel="stylesheet" href="../css/laporan.css?v=35">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js" defer></script>
+  <script src="../js/laporan.js?v=25" defer></script>
 </head>
 <body data-page="beranda">
+  <div class="page-loader" id="page-loader" role="status" aria-label="Memuat laporan"><span class="loader-mark">CIHO</span><span class="loader-line"></span></div>
   <a class="skip-link" href="#konten">Lewati ke konten</a>
   <header class="site-header">
     <a class="brand" href="#beranda" aria-label="CIHOPRINTSHOP — kembali ke bagian awal"><img class="brand-logo ciho-logo-on-dark" src="https://ciho-digital-printing.vercel.app/images/ciho-wordmark-about.png?v=1" alt="Logo CIHOPRINTSHOP"><img class="brand-logo ciho-logo-on-light" src="https://ciho-digital-printing.vercel.app/images/ciho-wordmark-black.png?v=1" alt="" aria-hidden="true"></a>
     <button class="menu-toggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span></span></button>
     <nav class="primary-nav" id="primary-nav" aria-label="Navigasi utama">
-      <a href="#perusahaan">Perusahaan</a><a href="#jurnal">Jurnal</a><a href="#dokumentasi">Dokumentasi</a><a href="#tentang">Tentang Kami</a>
+      <a href="#perusahaan">Perusahaan</a>      <a href="#jurnal">Daily Activity</a><a href="#dokumentasi">Dokumentasi</a><a href="#tentang">Tentang Kami</a>
     </nav>
     <div class="header-actions">
+      <button class="icon-button print-button" type="button" aria-label="Cetak atau export PDF" title="Cetak / export PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6z"></path></svg></button>
+      <button class="icon-button qr-button" type="button" aria-label="Tampilkan QR Code website" title="QR Code website"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM17 17h4v4h-4zM17 14h4v1h-4zM14 17v4h3v-4z"></path></svg></button>
       <button class="icon-button theme-toggle" type="button" aria-label="Aktifkan tema terang" title="Ubah tema"><svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.3 8.3 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"></path></svg><svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg></button>
     </div>
   </header>
@@ -58,9 +65,9 @@
       </div>
       <div class="company-grid">
         <div class="company-story">
-          <p>CIHOPRINTSHOP hadir untuk membantu kebutuhan digital printing dan percetakan, untuk bisnis, acara, maupun kebutuhan personal. Kami percaya setiap ide punya cerita yang layak diwujudkan dengan hasil cetak yang tepat.</p>
-          <p>Dengan pilihan bahan dan layanan yang beragam, kami membantu mencari solusi cetak yang sesuai dengan kebutuhanmu. Kami percaya perhatian pada hal kecil membuat perbedaan besar.</p>
-          <p>Selama magang, kelompok kami juga mengerjakan website perusahaan untuk membantu menampilkan layanan, produk, mesin, portofolio, dan informasi konsultasi kepada pengunjung.</p>
+          <p>CIHO Jakarta Printshop adalah sebuah perusahaan digital printing yang berdiri sejak tahun 2024 dengan tujuan memberikan layanan percetakan kreatif yang modern dan berkualitas bagi masyarakat.</p>
+          <p>CIHO Printshop pertama berasal dari Sumedang dan berdiri sejak tahun 2005/2006. Kehadirannya di Jakarta merupakan ekspansi yang lebih baru dari jaringan tersebut. Perkembangan dunia bisnis, industri kreatif, serta kebutuhan instansi pemerintahan dan akademis memicu tingginya permintaan terhadap layanan cetak yang cepat, fleksibel, dan berkualitas. Di era modern, metode cetak konvensional mulai dilengkapi oleh teknologi digital printing yang mampu mencetak dokumen atau media promosi tanpa batas minimum order dan dengan waktu pengerjaan yang lebih singkat.</p>
+          <p>Dengan ritme kerja yang serba cepat, CIHO Jakarta memfokuskan layanannya pada sistem cetak “bisa ditunggu” menggunakan mesin produksi SRA3 berteknologi mutakhir. Langkah ekspansi ini terbukti sukses karena CIHO Jakarta tidak hanya melayani pelanggan retail harian, tetapi juga dipercaya menangani kebutuhan cetak skala besar untuk berbagai event nasional serta menjadi mitra official merchandiser pada event otomotif regional.</p>
           <div class="company-logo-wrap"><span class="fact-label">IDENTITAS PERUSAHAAN</span><img class="ciho-logo-on-dark" src="https://ciho-digital-printing.vercel.app/images/ciho-wordmark-about.png?v=1" alt="Logo CIHOPRINTSHOP" loading="lazy"><img class="ciho-logo-on-light" src="https://ciho-digital-printing.vercel.app/images/ciho-wordmark-black.png?v=1" alt="" aria-hidden="true" loading="lazy"></div>
           <div class="company-cta"><span class="cta-mark">↗</span><span><strong>Proyek yang dikerjakan</strong><a href="https://ciho-digital-printing.vercel.app/" target="_blank" rel="noopener noreferrer">ciho-digital-printing.vercel.app</a></span></div>
         </div>
@@ -71,6 +78,24 @@
           <div class="fact"><span class="fact-label">PEMBIMBING INDUSTRI</span><strong>Kiki Sukirman-Supervisor</strong></div>
           <div class="fact"><span class="fact-label">KONTAK PERUSAHAAN</span><a href="https://wa.me/6281390001217" target="_blank" rel="noopener noreferrer">0813-9000-1217 <span aria-hidden="true">↗</span></a></div>
         </div>
+      </div>
+      <div class="vision-mission-grid" aria-label="Visi dan misi CIHOPRINTSHOP">
+        <article class="vision-card">
+          <div class="vision-card-head"><span class="vision-number">01</span><p>VISI</p></div>
+          <div class="vision-copy">
+            <h2>Menjadi mitra digital printing yang terpercaya untuk setiap ide.</h2>
+            <p class="vision-description">Menghadirkan solusi cetak yang membantu kebutuhan bisnis maupun personal melalui hasil yang tepat, konsisten, dan dapat dipercaya.</p>
+          </div>
+        </article>
+        <article class="mission-card">
+          <div class="mission-card-head"><span class="vision-number">02</span><p>MISI</p></div>
+          <ul>
+            <li>Mendengarkan kebutuhan pelanggan sebelum memberikan rekomendasi solusi.</li>
+            <li>Membantu memilih bahan dan layanan yang sesuai dengan tujuan pelanggan.</li>
+            <li>Menjaga ketelitian pada setiap detail mulai dari konsultasi hingga produk selesai.</li>
+            <li>Memberikan pelayanan yang komunikatif, ramah, dan profesional.</li>
+          </ul>
+        </article>
       </div>
       <div class="services-block" aria-labelledby="services-title">
         <div class="services-heading">
@@ -89,7 +114,7 @@
     <section class="section journal-section page-section" id="jurnal" aria-labelledby="journal-title">
       <div class="section-wrap">
         <div class="section-heading">
-          <div><p class="eyebrow">DAILY ACTIVITY · 300 SLOT JURNAL</p><h1 class="page-title" id="journal-title">60 hari untuk<br><span>setiap anggota.</span></h1></div>
+          <div><p class="eyebrow">DAILY ACTIVITY · 300 SLOT JURNAL</p><h1 class="page-title" id="journal-title">Kegiatan sehari-hari<br><span>selama magang.</span></h1></div>
           <p class="heading-aside">Pilih anggota untuk mengisi jurnalnya.<br>Setiap orang memiliki 60 tanggal tersendiri.</p>
         </div>
         <div class="journal-member-tabs" id="journal-member-tabs" role="tablist" aria-label="Pilih anggota untuk mengisi jurnal">
@@ -115,12 +140,21 @@
             <button type="button" class="filter-button status-filter-button" data-status="empty" aria-pressed="false">Kosong <span data-status-count="empty">60</span></button>
           </div>
         </div>
-        <div class="journal-summary"><p class="journal-hint">Klik tanggal untuk mengisi deskripsi pekerjaan hari itu. Isian tersimpan otomatis di browser ini.</p><p class="journal-count" id="member-journal-count" aria-live="polite">0 / 60 hari terisi</p></div>
+        <div class="journal-insights">
+          <section class="activity-stat-card" aria-labelledby="activity-stat-title">
+            <div class="insight-heading"><div><p class="eyebrow">STATISTIK KEGIATAN</p><h2 id="activity-stat-title">Progress anggota</h2></div><strong id="completion-percent">0%</strong></div>
+            <div class="member-progress-chart" id="member-progress-chart" aria-label="Grafik progress kegiatan setiap anggota"></div>
+          </section>
+          <section class="activity-calendar-card" aria-labelledby="activity-calendar-title">
+            <div class="calendar-heading"><div><p class="eyebrow">KALENDER KEGIATAN</p><h2 id="activity-calendar-title">Oktober 2026</h2></div><div class="calendar-controls"><button type="button" id="calendar-prev" aria-label="Bulan sebelumnya">‹</button><button type="button" id="calendar-next" aria-label="Bulan berikutnya">›</button></div></div>
+            <div class="activity-calendar" id="activity-calendar"></div>
+          </section>
+        </div>
+        <div class="journal-summary"><p class="journal-hint">Deskripsi kegiatan ditampilkan langsung pada setiap tanggal magang.</p><p class="journal-count" id="member-journal-count" aria-live="polite">0 / 60 hari terisi</p></div>
         <p class="journal-date-note">Periode magang: 2 Oktober–30 November 2026 (60 hari kalender).</p>
         <div class="timeline" id="activity-list" role="tabpanel" aria-labelledby="journal-tab-1" aria-live="polite"></div>
         <p class="empty-state" id="empty-state" hidden>Tidak ada tanggal yang cocok. Coba kata kunci atau filter lain.</p>
         <div class="journal-footer"><span id="results-count">Menampilkan 60 tanggal</span><span>60 HARI × 5 ANGGOTA</span></div>
-        <p class="journal-save-status" id="journal-save-status" role="status">Jurnal tersimpan otomatis di browser ini.</p>
       </div>
     </section>
     <section class="section section-wrap documentation-section page-section" id="dokumentasi" aria-labelledby="documentation-title">
@@ -130,31 +164,18 @@
       <div class="photo-upload-row">
         <label class="button button-outline upload-button" for="photo-upload">Pilih foto kegiatan <span aria-hidden="true">↑</span></label>
         <input class="visually-hidden" type="file" id="photo-upload" accept="image/*" multiple>
-        <span class="upload-status" id="photo-upload-status" role="status">Tambahkan minimal 10 foto dokumentasi asli sebelum dikumpulkan.</span>
       </div>
       <div class="gallery-grid" id="gallery-grid"></div>
-      <div class="video-card">
-        <div class="video-copy"><p class="eyebrow">VIDEO KEGIATAN</p><h2>Dokumentasikan<br>proses magang.</h2><p>Pilih video kegiatan untuk melihat pratinjau lokal. File tidak diunggah ke server.</p>
-          <label class="button button-primary upload-button" for="video-upload">Pilih video dokumentasi <span aria-hidden="true">↑</span></label>
-          <input class="visually-hidden" type="file" id="video-upload" accept="video/*">
-          <span class="upload-status" id="upload-status" role="status">Belum ada video dipilih. Video dokumentasi wajib ditambahkan.</span>
-        </div>
-        <div class="video-frame" id="video-frame">
-          <video id="activity-video" playsinline preload="metadata" poster="https://ciho-digital-printing.vercel.app/images/ciho-printing-machine.jpg" aria-label="Video dokumentasi kegiatan magang"></video>
-          <div class="video-placeholder" id="video-placeholder"><span class="play-symbol" aria-hidden="true">▶</span><span>VIDEO DOKUMENTASI MAGANG</span><small>Pilih file video untuk melihat pratinjau</small></div>
-        </div>
-      </div>
       <p class="gallery-disclaimer">Galeri berisi referensi produk CIHOPRINTSHOP dan foto dokumentasi kegiatan. Tambahkan minimal 10 foto kegiatan asli beserta caption yang sesuai.</p>
     </section>
     <section class="student-section page-section" id="tentang" aria-labelledby="student-title">
       <div class="section-wrap">
         <div class="team-heading">
           <div class="student-intro"><p class="eyebrow">PROFIL PESERTA DIDIK</p><h1 class="page-title" id="student-title">Tentang<br><span>tim kami.</span></h1></div>
-          <p>Kelompok magang beranggotakan lima orang. Lengkapi setiap profil dengan foto, data diri, kompetensi, tools, dan pengalaman masing-masing.</p>
         </div>
         <div class="member-grid">
           <article class="member-card">
-            <label class="member-photo" for="member-photo-1"><img alt="Foto profil Lingga Wirya Prayata" hidden><span class="member-avatar">01</span><span class="photo-hint">Tambah foto</span></label>
+            <label class="member-photo" for="member-photo-1"><img src="../assets/foto-profil-lingga-wirya-prayata.jpeg" alt="Foto profil Lingga Wirya Prayata" loading="lazy"><span class="member-avatar" hidden>01</span><span class="photo-hint" hidden>Ganti foto</span></label>
             <input class="visually-hidden member-photo-input" type="file" id="member-photo-1" accept="image/*" aria-label="Pilih foto profil Lingga Wirya Prayata">
             <div class="member-name"><span class="fact-label">ANGGOTA 01</span><h2>Lingga Wirya Prayata</h2></div>
             <div class="member-info"><span>KELAS / JURUSAN / SEKOLAH</span><strong>XI RPL — SMKN 20 Jakarta</strong></div><div class="member-info"><span>NIS / NISN</span><strong>14442 / 0091301100</strong></div>
@@ -162,15 +183,15 @@
             <div class="member-info"><span>SOFTWARE / TOOLS</span><strong>Canva, Visual Studio Code</strong></div><div class="member-info"><span>PENGALAMAN / KETERAMPILAN</span><strong>Membantu membuat website CIHOPRINTSHOP menggunakan Visual Studio Code serta menyusun konten promosi dengan Canva.</strong></div>
           </article>
           <article class="member-card">
-            <label class="member-photo" for="member-photo-2"><img alt="Foto profil Muhammad Athar Fazhan" hidden><span class="member-avatar">02</span><span class="photo-hint">Tambah foto</span></label>
+            <label class="member-photo" for="member-photo-2"><img src="../assets/foto-profil-muhammad-athar-fazhan.jpeg" alt="Foto profil Muhammad Athar Fazhan" loading="lazy"><span class="member-avatar" hidden>02</span><span class="photo-hint" hidden>Ganti foto</span></label>
             <input class="visually-hidden member-photo-input" type="file" id="member-photo-2" accept="image/*" aria-label="Pilih foto profil Muhammad Athar Fazhan">
             <div class="member-name"><span class="fact-label">ANGGOTA 02</span><h2>Muhammad Athar Fazhan</h2></div>
             <div class="member-info"><span>KELAS / JURUSAN / SEKOLAH</span><strong>XI RPL — SMKN 20 Jakarta</strong></div><div class="member-info"><span>NIS / NISN</span><strong>14447 / 3098195546</strong></div>
             <div class="member-info"><span>TEMPAT & PERIODE MAGANG</span><strong>CIHOPRINTSHOP · 2 Okt–30 Nov 2026</strong></div><div class="member-info"><span>KOMPETENSI</span><strong>Pembuatan desain promosi dan editing video, serta dasar pengembangan aplikasi dengan Flutter.</strong></div>
-            <div class="member-info"><span>SOFTWARE / TOOLS</span><strong>Canva, CapCut, Flutter</strong></div><div class="member-info"><span>PENGALAMAN / KETERAMPILAN</span><strong>Membuat materi promosi visual dan video menggunakan Canva serta CapCut, dan mempelajari pengembangan aplikasi dengan Flutter.</strong></div>
+            <div class="member-info"><span>SOFTWARE / TOOLS</span><strong>Canva, CapCut, Visual Studio Code</strong></div><div class="member-info"><span>PENGALAMAN / KETERAMPILAN</span><strong>Membuat materi promosi visual dan video menggunakan Canva serta CapCut, dan mempelajari pengembangan aplikasi dengan Flutter.</strong></div>
           </article>
           <article class="member-card">
-            <label class="member-photo" for="member-photo-3"><img alt="Foto profil Riki Saputra Anwar" hidden><span class="member-avatar">03</span><span class="photo-hint">Tambah foto</span></label>
+            <label class="member-photo" for="member-photo-3"><img src="../assets/foto-profil-riki-saputra-anwar.jpeg" alt="Foto profil Riki Saputra Anwar" loading="lazy"><span class="member-avatar" hidden>03</span><span class="photo-hint" hidden>Ganti foto</span></label>
             <input class="visually-hidden member-photo-input" type="file" id="member-photo-3" accept="image/*" aria-label="Pilih foto profil Riki Saputra Anwar">
             <div class="member-name"><span class="fact-label">ANGGOTA 03</span><h2>Riki Saputra Anwar</h2></div>
             <div class="member-info"><span>KELAS / JURUSAN / SEKOLAH</span><strong>XI RPL — SMKN 20 Jakarta</strong></div><div class="member-info"><span>NIS / NISN</span><strong>14453 / 0106371809</strong></div>
@@ -178,7 +199,7 @@
             <div class="member-info"><span>SOFTWARE / TOOLS</span><strong>Operator mesin, cutting, laminasi, dan press</strong></div><div class="member-info"><span>PENGALAMAN / KETERAMPILAN</span><strong>Membantu proses produksi dengan mengoperasikan mesin sesuai arahan, melakukan cutting, laminasi, press, dan finishing produk.</strong></div>
           </article>
           <article class="member-card">
-            <label class="member-photo" for="member-photo-4"><img alt="Foto profil Verdiansyah" hidden><span class="member-avatar">04</span><span class="photo-hint">Tambah foto</span></label>
+            <label class="member-photo" for="member-photo-4"><img src="../assets/foto-profil-verdiansyah.jpeg" alt="Foto profil Verdiansyah" loading="lazy"><span class="member-avatar" hidden>04</span><span class="photo-hint" hidden>Ganti foto</span></label>
             <input class="visually-hidden member-photo-input" type="file" id="member-photo-4" accept="image/*" aria-label="Pilih foto profil Verdiansyah">
             <div class="member-name"><span class="fact-label">ANGGOTA 04</span><h2>Verdiansyah</h2></div>
             <div class="member-info"><span>KELAS / JURUSAN / SEKOLAH</span><strong>XI RPL — SMKN 20 Jakarta</strong></div><div class="member-info"><span>NIS / NISN</span><strong>14457 / 0093478992</strong></div>
@@ -186,20 +207,43 @@
             <div class="member-info"><span>SOFTWARE / TOOLS</span><strong>Visual Studio Code, Canva, CorelDRAW</strong></div><div class="member-info"><span>PENGALAMAN / KETERAMPILAN</span><strong>Membantu pengembangan website CIHOPRINTSHOP dengan Visual Studio Code serta membuat desain grafis menggunakan Canva dan CorelDRAW.</strong></div>
           </article>
           <article class="member-card">
-            <label class="member-photo" for="member-photo-5"><img alt="Foto profil Wisnu Aditya Putra" hidden><span class="member-avatar">05</span><span class="photo-hint">Tambah foto</span></label>
+            <label class="member-photo" for="member-photo-5"><img src="../assets/foto-profil-wisnu-aditya-putra.jpeg" alt="Foto profil Wisnu Aditya Putra" loading="lazy"><span class="member-avatar" hidden>05</span><span class="photo-hint" hidden>Ganti foto</span></label>
             <input class="visually-hidden member-photo-input" type="file" id="member-photo-5" accept="image/*" aria-label="Pilih foto profil Wisnu Aditya Putra">
             <div class="member-name"><span class="fact-label">ANGGOTA 05</span><h2>Wisnu Aditya Putra</h2></div>
             <div class="member-info"><span>KELAS / JURUSAN / SEKOLAH</span><strong>XI RPL — SMKN 20 Jakarta</strong></div><div class="member-info"><span>NIS / NISN</span><strong>14458 / 0093161948</strong></div>
             <div class="member-info"><span>TEMPAT & PERIODE MAGANG</span><strong>CIHOPRINTSHOP · 2 Okt–30 Nov 2026</strong></div><div class="member-info"><span>KOMPETENSI</span><strong>Proses produksi percetakan—cutting, laminasi, dan pengoperasian mesin—serta dasar pengembangan aplikasi dengan Flutter.</strong></div>
-            <div class="member-info"><span>SOFTWARE / TOOLS</span><strong>Cutting, laminasi, operator mesin, Flutter</strong></div><div class="member-info"><span>PENGALAMAN / KETERAMPILAN</span><strong>Membantu proses cutting, laminasi, dan pengoperasian mesin serta mempelajari dasar pengembangan aplikasi dengan Flutter.</strong></div>
+            <div class="member-info"><span>SOFTWARE / TOOLS</span><strong>Cutting, laminasi, operator mesin, Visual Studio Code</strong></div><div class="member-info"><span>PENGALAMAN / KETERAMPILAN</span><strong>Membantu proses cutting, laminasi, dan pengoperasian mesin serta mempelajari dasar pengembangan aplikasi dengan Flutter.</strong></div>
           </article>
         </div>
         <p class="team-supervisor"><span class="fact-label">PEMBIMBING SEKOLAH</span> <strong>Iwan Dina Candra S.Pd</strong> <span class="supervisor-divider">/</span> <span class="fact-label">PEMBIMBING INDUSTRI</span> <strong>Kiki Sukirman-Supervisor</strong></p>
       </div>
     </section>
+    <section class="section section-wrap reflection-section" id="kesimpulan" aria-labelledby="conclusion-title">
+      <span class="reflection-number">05</span>
+      <div>
+        <p class="eyebrow">KESIMPULAN MAGANG</p>
+        <h2 id="conclusion-title">Pengalaman,<br><span>pengetahuan, dan keterampilan.</span></h2>
+      </div>
+      <p class="reflection-copy">Selama melaksanakan kegiatan magang di CIHOPRINTSHOP pada tanggal 2 Oktober hingga 30 November 2026, kami memperoleh banyak pengalaman, pengetahuan, dan keterampilan baru yang bermanfaat. Kegiatan magang ini memberikan kesempatan bagi kami untuk mengenal dunia kerja secara langsung, khususnya dalam bidang percetakan digital dan pengembangan website. Kami mempelajari berbagai hal, mulai dari pengoperasian mesin produksi, proses finishing, pembuatan konten, desain grafis, hingga pengembangan website perusahaan.
+
+Selain itu, kami juga belajar untuk lebih disiplin, teliti, bertanggung jawab, mengatur waktu, serta bekerja sama dalam menyelesaikan tugas. Dari kegiatan magang ini, kami menyadari bahwa pengalaman dan ilmu yang diperoleh sangat berguna untuk menambah wawasan, meningkatkan keterampilan, serta mempersiapkan diri dalam menghadapi dunia kerja di masa depan. Kami mengucapkan terima kasih kepada pihak CIHOPRINTSHOP atas kesempatan, bimbingan, dan pengalaman yang telah diberikan selama kegiatan magang berlangsung.</p>
+    </section>
   </main>
   <footer class="site-footer"><div class="section-wrap footer-main"><a class="brand footer-brand" href="#beranda"><img class="brand-logo ciho-logo-on-dark" src="https://ciho-digital-printing.vercel.app/images/ciho-wordmark-about.png?v=1" alt="Logo CIHOPRINTSHOP"><img class="brand-logo ciho-logo-on-light" src="https://ciho-digital-printing.vercel.app/images/ciho-wordmark-black.png?v=1" alt="" aria-hidden="true"><span class="brand-title"></span></a><p>CIHOPRINTSHOP - SMKN 20 Jakarta<br>Rekayasa Perangkat Lunak - 2 Oktober–30 November 2026</p><a class="footer-top" href="#konten">Kembali ke atas <span aria-hidden="true">↑</span></a></div><div class="section-wrap footer-bottom"><span>© 2026 LAPORAN MAGANG</span><a href="https://ciho-digital-printing.vercel.app/" target="_blank" rel="noopener noreferrer">CIHOPRINTSHOP ↗</a></div></footer>
   <button class="back-to-top" type="button" aria-label="Kembali ke atas" title="Kembali ke atas">↑</button>
+  <dialog class="qr-dialog" id="qr-dialog" aria-labelledby="qr-title">
+    <button class="dialog-close" type="button" data-close-dialog="qr-dialog" aria-label="Tutup QR Code">×</button>
+    <p class="eyebrow">QR CODE LAPORAN</p>
+    <h2 id="qr-title">Scan untuk membuka website</h2>
+    <div id="qr-code" class="qr-code"></div>
+    <p class="qr-url" id="qr-url"></p>
+  </dialog>
+  <dialog class="activity-dialog" id="activity-dialog" aria-labelledby="activity-dialog-title">
+    <button class="dialog-close" type="button" data-close-dialog="activity-dialog" aria-label="Tutup detail aktivitas">×</button>
+    <p class="eyebrow" id="activity-dialog-date">DAILY ACTIVITY</p>
+    <h2 id="activity-dialog-title">Detail aktivitas</h2>
+    <p id="activity-dialog-description"></p>
+  </dialog>
   <dialog class="lightbox" id="image-lightbox" aria-label="Tampilan foto lebih besar">
     <button class="lightbox-close" type="button" aria-label="Tutup foto">×</button><button class="lightbox-prev" type="button" aria-label="Foto sebelumnya">‹</button>
     <figure><img id="lightbox-image" src="" alt=""><figcaption id="lightbox-caption"></figcaption></figure><button class="lightbox-next" type="button" aria-label="Foto berikutnya">›</button>
