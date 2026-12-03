@@ -19,6 +19,10 @@ const monthButtons = [...document.querySelectorAll(".month-filter-button")];
 const statusButtons = [...document.querySelectorAll(".status-filter-button")];
 const statusCounts = [...document.querySelectorAll("[data-status-count]")];
 const memberTabs = [...document.querySelectorAll(".journal-member-tab")];
+const journalContent = document.querySelector("#journal-content");
+const journalMemberTabs = document.querySelector("#journal-member-tabs");
+const selectedMemberTitle = document.querySelector("#selected-member-title");
+const journalCloseButton = document.querySelector("#journal-close");
 const memberJournalCount = document.querySelector("#member-journal-count");
 const journalSaveStatus = document.querySelector("#journal-save-status");
 const linggaActivityDescriptions = [
@@ -404,13 +408,6 @@ function updateMemberProgress() {
     if (count.dataset.statusCount === "filled") count.textContent = String(completedInMonth);
     if (count.dataset.statusCount === "empty") count.textContent = String(monthDays.length - completedInMonth);
   });
-
-  memberTabs.forEach((item) => {
-    const number = Number(item.dataset.member);
-    const entries = getMemberEntries(number);
-    const count = allDays.filter((dayNumber) => isComplete(entries[dayNumber])).length;
-    item.textContent = `${item.dataset.memberName} · ${count}/60`;
-  });
 }
 
 function renderActivities() {
@@ -497,18 +494,55 @@ if (shouldPersistJournal) saveJournalData();
 
 function chooseMember(memberNumber) {
   selectedMember = memberNumber;
+  const memberName = memberTabs.find((tab) => Number(tab.dataset.member) === memberNumber).dataset.memberName;
   memberTabs.forEach((tab) => {
     const active = Number(tab.dataset.member) === memberNumber;
     tab.classList.toggle("is-active", active);
-    tab.setAttribute("aria-selected", String(active));
+    tab.setAttribute("aria-pressed", String(active));
   });
-  activityList.setAttribute("aria-labelledby", `journal-tab-${memberNumber}`);
+  selectedMemberTitle.textContent = memberName;
+  activityList.setAttribute("aria-label", `Kegiatan harian ${memberName}`);
+  journalContent.hidden = false;
   renderActivities();
+  if (window.siteLenis) {
+    window.siteLenis.scrollTo(activityList, {
+      offset: window.innerWidth <= 700 ? -66 : -76,
+      duration: 1
+    });
+  } else {
+    activityList.scrollIntoView({ block: "start" });
+  }
+}
+
+function closeJournal() {
+  const selectedTab = memberTabs.find((tab) => tab.getAttribute("aria-pressed") === "true");
+  journalContent.hidden = true;
+  memberTabs.forEach((tab) => {
+    tab.classList.remove("is-active");
+    tab.setAttribute("aria-pressed", "false");
+  });
+  if (selectedTab) selectedTab.focus({ preventScroll: true });
+  if (window.siteLenis) {
+    window.siteLenis.scrollTo(journalMemberTabs, {
+      offset: window.innerWidth <= 700 ? -66 : -76,
+      duration: 1
+    });
+  } else {
+    journalMemberTabs.scrollIntoView({ block: "start" });
+  }
 }
 
 memberTabs.forEach((tab) => {
-  tab.addEventListener("click", () => chooseMember(Number(tab.dataset.member)));
+  tab.addEventListener("click", () => {
+    const memberNumber = Number(tab.dataset.member);
+    if (!journalContent.hidden && tab.getAttribute("aria-pressed") === "true") {
+      closeJournal();
+    } else {
+      chooseMember(memberNumber);
+    }
+  });
 });
+journalCloseButton.addEventListener("click", closeJournal);
 monthButtons.forEach((button) => {
   button.addEventListener("click", () => {
     selectedMonth = button.dataset.month;
@@ -812,7 +846,7 @@ function initPageAnimations() {
   if (window.gsap && window.ScrollTrigger) {
     window.gsap.registerPlugin(window.ScrollTrigger);
     const headings = document.querySelectorAll(
-      ".hero h1, .page-title, .section-heading h2, .services-heading h2, .student-intro h1, .reflection-section h2"
+      ".hero h1, .page-title, .section-heading h2, .services-heading h2, .student-intro h1, .reflection-section h2, .internship-goals-heading h2"
     );
     headings.forEach((heading) => {
       splitHeadingWords(heading);
@@ -838,7 +872,7 @@ function initPageAnimations() {
   import("https://cdn.jsdelivr.net/npm/motion@12.23.24/+esm")
     .then(({ animate, inView }) => {
       const cards = document.querySelectorAll(
-        ".page-link-card, .service-card, .member-card, .gallery-item, .vision-card, .mission-card"
+        ".page-link-card, .service-card, .member-card, .gallery-item, .vision-card, .mission-card, .internship-goal-card, .journal-member-tab"
       );
       cards.forEach((card) => {
         inView(card, () => {
