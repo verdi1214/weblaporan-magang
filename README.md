@@ -1,49 +1,98 @@
 # Laporan Magang CIHOPRINTSHOP
 
-Website laporan kegiatan magang peserta didik XI RPL SMKN 20 Jakarta di CIHOPRINTSHOP, untuk periode 2 Oktober–30 November 2026.
+Website laporan kegiatan magang untuk siswa kelas XI RPL SMKN 20 Jakarta di CIHOPRINTSHOP. Website ini memuat profil perusahaan, tujuan magang, jurnal harian, dokumentasi kegiatan, profil peserta, serta kesimpulan selama periode 2 Oktober sampai 30 November 2026.
 
-## Isi website
+## Nama Proyek
 
-- **Beranda** — layar pembuka CIHO, informasi singkat laporan, navbar, dan daftar isi.
-- **Biodata CIHOPRINTSHOP** — profil perusahaan, alamat, layanan, visi, dan misi.
-- **Daily Activity** — jurnal 60 tanggal untuk masing-masing dari lima anggota, dilengkapi pencarian serta filter bulan dan status.
-- **Dokumentasi** — galeri foto dengan tampilan lightbox dan video kegiatan magang.
-- **Tentang Kami** — profil, kompetensi, dan divisi lima peserta magang.
-- **Kesimpulan** — rangkuman pengalaman kegiatan magang.
+**Laporan Magang CIHOPRINTSHOP**
 
-## Menjalankan secara lokal
+## Nama Siswa
 
-1. Buka folder proyek di Visual Studio Code.
-2. Jalankan ekstensi **Live Server**.
-3. Buka `html/laporan.html` dengan Live Server.
+Proyek ini disusun oleh lima siswa:
 
-Halaman juga dapat dibuka langsung di browser, tetapi Live Server lebih disarankan agar pemuatan modul animasi dan aset eksternal berjalan dengan baik. Proyek ini tidak memerlukan instalasi npm atau proses build.
+1. Lingga Wirya Prayata
+2. Muhammad Athar Fazhan
+3. Riki Saputra Anwar
+4. Verdiansyah
+5. Wisnu Aditya Putra
 
-## Fitur dan interaksi
+## Deskripsi Singkat
 
-- Navigasi antarbagian, termasuk menu Beranda, daftar isi, dan tombol kembali ke atas.
-- Jurnal dengan tab anggota, pencarian tanggal/deskripsi, filter bulan, dan filter status.
-- Tema gelap dan terang; preferensi tema disimpan di browser.
-- Animasi judul saat discroll dengan GSAP dan ScrollTrigger, animasi card dengan Motion, serta smooth scroll dengan Lenis.
-- Animasi dihentikan jika pengaturan perangkat memilih **Reduce Motion**.
-- Galeri foto yang dapat dibuka dalam lightbox, serta pemutar video dengan kontrol.
-- Tata letak responsif untuk desktop dan perangkat seluler.
+Website ini digunakan sebagai laporan kegiatan magang sekaligus dokumentasi proses belajar dan pekerjaan selama magang di CIHO Jakarta Printshop. Pengunjung dapat melihat profil perusahaan, membaca jurnal harian setiap siswa, melihat galeri foto dan video, serta memahami kompetensi dan pembagian tugas setiap anggota.
 
-## Struktur proyek
+## Teknologi yang Digunakan
+
+- **HTML5** — struktur dan konten halaman.
+- **CSS3** — tata letak responsif, tema terang/gelap, dan animasi.
+- **JavaScript** — interaksi, penyimpanan jurnal, filter, pencarian, dan galeri.
+- **GSAP dan ScrollTrigger** — animasi saat halaman digulir.
+- **Lenis** — smooth scrolling.
+- **Motion** — animasi elemen pada halaman.
+- **Google Fonts** — jenis huruf DM Sans dan Manrope.
+- **LocalStorage** — menyimpan perubahan jurnal dan tema pada browser.
+
+## Cara Menjalankan Website
+
+1. Buka folder proyek menggunakan Visual Studio Code.
+2. Pasang ekstensi **Live Server** jika belum tersedia.
+3. Klik kanan `html/laporan.html`, lalu pilih **Open with Live Server**.
+4. Website akan terbuka pada browser melalui alamat Live Server.
+
+Website juga dapat dibuka langsung dengan `html/laporan.html`, tetapi Live Server disarankan agar aset dan animasi dapat dimuat dengan lebih baik. Proyek tidak memerlukan instalasi npm atau proses build.
+
+## Struktur Project
+
+```text
+weblaporan-magang/
+|-- README.md
+|-- assets/
+|   |-- foto-dokumentasi-kelompok.png
+|   |-- foto-kelompok-magang.png
+|   |-- foto-profil-lingga-wirya-prayata.jpeg
+|   |-- foto-profil-muhammad-athar-fazhan.jpeg
+|   |-- foto-profil-riki-saputra-anwar.jpeg
+|   |-- foto-profil-verdiansyah.jpeg
+|   |-- foto-profil-wisnu-aditya-putra.jpeg
+|   |-- logo-ciho-emblem-hd.png
+|   |-- logo-ciho-wordmark.png
+|   |-- mesin-*.png
+|   |-- portofolio-*.png
+|   `-- video-dokumentasi-magang.mp4
+|-- css/
+|   `-- laporan.css
+|-- html/
+|   `-- laporan.html
+`-- js/
+    `-- laporan.js
+```
 
 - [`html/laporan.html`](html/laporan.html) — struktur halaman dan konten laporan.
-- [`css/laporan.css`](css/laporan.css) — tampilan, tema, responsivitas, dan animasi CSS.
-- [`js/laporan.js`](js/laporan.js) — data jurnal dan interaksi halaman.
-- [`assets/`](assets/) — logo, foto profil, foto dokumentasi, gambar layanan, dan video magang.
+- [`css/laporan.css`](css/laporan.css) — tampilan, tema, responsivitas, dan animasi.
+- [`js/laporan.js`](js/laporan.js) — data jurnal, filter, pencarian, tema, dan interaksi.
+- [`assets/`](assets/) — logo, foto, gambar produk, gambar mesin, profil, dan video.
 
-## Mengelola konten
+## Fitur Website
 
-- **Jurnal:** data kegiatan awal berada di `js/laporan.js`. Periksa deskripsi setiap anggota sebelum laporan digunakan. Data jurnal yang disimpan di `localStorage` hanya tersedia di browser dan perangkat yang sama.
-- **Galeri foto:** daftar foto awal ditentukan di `galleryImages` pada `js/laporan.js`. Foto yang dipilih melalui tombol **Pilih foto kegiatan** hanya menjadi pratinjau sementara; untuk menyimpannya di proyek, tambahkan berkas ke `assets/` dan masukkan ke daftar tersebut.
-- **Foto profil:** pemilihan foto melalui halaman juga hanya menjadi pratinjau sementara. Untuk mengganti foto secara permanen, simpan berkas di `assets/` lalu ubah sumber gambar anggota di `html/laporan.html`.
-- **Video:** video dokumentasi saat ini dimuat dari `assets/video-dokumentasi-magang.mp4`. Ganti berkas atau perbarui elemen `<source>` di `html/laporan.html` jika ingin memakai video lain.
-- **Profil:** pastikan nama, NIS/NISN, divisi, kompetensi, alamat perusahaan, dan pembimbing sudah benar.
+- Navigasi antarbagian laporan.
+- Jurnal harian dengan tab lima anggota.
+- Pencarian jurnal berdasarkan tanggal atau deskripsi.
+- Filter jurnal berdasarkan bulan dan status.
+- Tema gelap dan terang yang tersimpan pada browser.
+- Galeri foto dengan tampilan lightbox.
+- Pemutar video dokumentasi.
+- Animasi halaman dan tata letak responsif.
+- Dukungan pengurangan animasi untuk pengaturan **Reduce Motion**.
 
-## Koneksi internet
+## Mengelola Konten
 
-Gambar dan video di folder `assets/` disimpan bersama proyek. Google Fonts, animasi GSAP/ScrollTrigger/Lenis/Motion, serta sebagian gambar dan logo perusahaan dimuat dari layanan eksternal, sehingga koneksi internet diperlukan untuk mendapatkan tampilan dan animasi secara lengkap.
+- Data jurnal berada di `js/laporan.js`.
+- Perubahan jurnal disimpan pada `localStorage` browser dan hanya tersedia pada browser serta perangkat yang sama.
+- Daftar foto galeri berada pada variabel `galleryImages` di `js/laporan.js`.
+- Foto profil permanen disimpan di folder `assets/` dan referensinya diubah pada `html/laporan.html`.
+- Foto yang dipilih melalui tombol unggah pada halaman hanya menjadi pratinjau sementara.
+- Video dokumentasi berada di `assets/video-dokumentasi-magang.mp4`.
+- Nama, kompetensi, divisi, alamat perusahaan, dan pembimbing perlu diperiksa kembali sebelum laporan digunakan.
+
+## Koneksi Internet
+
+Sebagian aset disimpan lokal pada folder `assets/`. Namun, Google Fonts, GSAP, ScrollTrigger, Lenis, Motion, dan sebagian logo/gambar perusahaan dimuat dari layanan eksternal sehingga koneksi internet diperlukan untuk tampilan dan animasi lengkap.
