@@ -9,29 +9,31 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/laporan.css?v=35">
+  <link rel="stylesheet" href="../css/laporan.css?v=40">
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js" defer></script>
-  <script src="../js/laporan.js?v=25" defer></script>
+  <script src="../js/laporan.js?v=28" defer></script>
 </head>
 <body data-page="beranda">
-  <div class="page-loader" id="page-loader" role="status" aria-label="Memuat laporan"><span class="loader-mark">CIHO</span><span class="loader-line"></span></div>
+  <section class="welcome-screen" id="welcome-screen" aria-labelledby="welcome-title">
+  <img class="welcome-logo" src="../assets/logo-ciho-wordmark.png" alt="Logo CIHOPRINTSHOP berwarna">
+  <p id="welcome-title">Laporan Kegiatan Magang</p>
+    <button class="button button-primary welcome-enter" id="welcome-enter" type="button">Klik untuk masuk <span aria-hidden="true">→</span></button>
+  </section>
+  <div class="website-content" id="website-content" hidden>
   <a class="skip-link" href="#konten">Lewati ke konten</a>
   <header class="site-header">
     <a class="brand" href="#beranda" aria-label="CIHOPRINTSHOP — kembali ke bagian awal"><img class="brand-logo ciho-logo-on-dark" src="https://ciho-digital-printing.vercel.app/images/ciho-wordmark-about.png?v=1" alt="Logo CIHOPRINTSHOP"><img class="brand-logo ciho-logo-on-light" src="https://ciho-digital-printing.vercel.app/images/ciho-wordmark-black.png?v=1" alt="" aria-hidden="true"></a>
     <button class="menu-toggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span></span></button>
     <nav class="primary-nav" id="primary-nav" aria-label="Navigasi utama">
-      <a href="#perusahaan">Perusahaan</a>      <a href="#jurnal">Daily Activity</a><a href="#dokumentasi">Dokumentasi</a><a href="#tentang">Tentang Kami</a>
+      <a href="#beranda">Beranda</a><a href="#perusahaan">Perusahaan</a><a href="#jurnal">Daily Activity</a><a href="#dokumentasi">Dokumentasi</a><a href="#tentang">Tentang Kami</a>
     </nav>
     <div class="header-actions">
-      <button class="icon-button print-button" type="button" aria-label="Cetak atau export PDF" title="Cetak / export PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6z"></path></svg></button>
-      <button class="icon-button qr-button" type="button" aria-label="Tampilkan QR Code website" title="QR Code website"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM17 17h4v4h-4zM17 14h4v1h-4zM14 17v4h3v-4z"></path></svg></button>
       <button class="icon-button theme-toggle" type="button" aria-label="Aktifkan tema terang" title="Ubah tema"><svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.3 8.3 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"></path></svg><svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg></button>
     </div>
   </header>
-  <main id="konten">
+  <main id="konten" tabindex="-1">
     <section class="hero hero-home" id="beranda" aria-labelledby="hero-title">
       <div class="hero-copy">
         <p class="eyebrow"><span class="eyebrow-line"></span> KEGIATAN MAGANG · CIHOPRINTSHOP</p>
@@ -140,16 +142,6 @@
             <button type="button" class="filter-button status-filter-button" data-status="empty" aria-pressed="false">Kosong <span data-status-count="empty">60</span></button>
           </div>
         </div>
-        <div class="journal-insights">
-          <section class="activity-stat-card" aria-labelledby="activity-stat-title">
-            <div class="insight-heading"><div><p class="eyebrow">STATISTIK KEGIATAN</p><h2 id="activity-stat-title">Progress anggota</h2></div><strong id="completion-percent">0%</strong></div>
-            <div class="member-progress-chart" id="member-progress-chart" aria-label="Grafik progress kegiatan setiap anggota"></div>
-          </section>
-          <section class="activity-calendar-card" aria-labelledby="activity-calendar-title">
-            <div class="calendar-heading"><div><p class="eyebrow">KALENDER KEGIATAN</p><h2 id="activity-calendar-title">Oktober 2026</h2></div><div class="calendar-controls"><button type="button" id="calendar-prev" aria-label="Bulan sebelumnya">‹</button><button type="button" id="calendar-next" aria-label="Bulan berikutnya">›</button></div></div>
-            <div class="activity-calendar" id="activity-calendar"></div>
-          </section>
-        </div>
         <div class="journal-summary"><p class="journal-hint">Deskripsi kegiatan ditampilkan langsung pada setiap tanggal magang.</p><p class="journal-count" id="member-journal-count" aria-live="polite">0 / 60 hari terisi</p></div>
         <p class="journal-date-note">Periode magang: 2 Oktober–30 November 2026 (60 hari kalender).</p>
         <div class="timeline" id="activity-list" role="tabpanel" aria-labelledby="journal-tab-1" aria-live="polite"></div>
@@ -231,22 +223,10 @@ Selain itu, kami juga belajar untuk lebih disiplin, teliti, bertanggung jawab, m
   </main>
   <footer class="site-footer"><div class="section-wrap footer-main"><a class="brand footer-brand" href="#beranda"><img class="brand-logo ciho-logo-on-dark" src="https://ciho-digital-printing.vercel.app/images/ciho-wordmark-about.png?v=1" alt="Logo CIHOPRINTSHOP"><img class="brand-logo ciho-logo-on-light" src="https://ciho-digital-printing.vercel.app/images/ciho-wordmark-black.png?v=1" alt="" aria-hidden="true"><span class="brand-title"></span></a><p>CIHOPRINTSHOP - SMKN 20 Jakarta<br>Rekayasa Perangkat Lunak - 2 Oktober–30 November 2026</p><a class="footer-top" href="#konten">Kembali ke atas <span aria-hidden="true">↑</span></a></div><div class="section-wrap footer-bottom"><span>© 2026 LAPORAN MAGANG</span><a href="https://ciho-digital-printing.vercel.app/" target="_blank" rel="noopener noreferrer">CIHOPRINTSHOP ↗</a></div></footer>
   <button class="back-to-top" type="button" aria-label="Kembali ke atas" title="Kembali ke atas">↑</button>
-  <dialog class="qr-dialog" id="qr-dialog" aria-labelledby="qr-title">
-    <button class="dialog-close" type="button" data-close-dialog="qr-dialog" aria-label="Tutup QR Code">×</button>
-    <p class="eyebrow">QR CODE LAPORAN</p>
-    <h2 id="qr-title">Scan untuk membuka website</h2>
-    <div id="qr-code" class="qr-code"></div>
-    <p class="qr-url" id="qr-url"></p>
-  </dialog>
-  <dialog class="activity-dialog" id="activity-dialog" aria-labelledby="activity-dialog-title">
-    <button class="dialog-close" type="button" data-close-dialog="activity-dialog" aria-label="Tutup detail aktivitas">×</button>
-    <p class="eyebrow" id="activity-dialog-date">DAILY ACTIVITY</p>
-    <h2 id="activity-dialog-title">Detail aktivitas</h2>
-    <p id="activity-dialog-description"></p>
-  </dialog>
   <dialog class="lightbox" id="image-lightbox" aria-label="Tampilan foto lebih besar">
     <button class="lightbox-close" type="button" aria-label="Tutup foto">×</button><button class="lightbox-prev" type="button" aria-label="Foto sebelumnya">‹</button>
     <figure><img id="lightbox-image" src="" alt=""><figcaption id="lightbox-caption"></figcaption></figure><button class="lightbox-next" type="button" aria-label="Foto berikutnya">›</button>
   </dialog>
+  </div>
 </body>
 </html>

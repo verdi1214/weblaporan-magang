@@ -9,11 +9,6 @@ function escapeHtml(value) {
   })[character]);
 }
 
-function updateHeaderState() {
-  const backToTop = document.querySelector(".back-to-top");
-  if (backToTop) backToTop.classList.toggle("is-visible", window.scrollY > 520);
-}
-
 if (activityList) {
 const activityDayCount = 60;
 const journalStorageKey = "laporan-magang-jurnal-v1";
@@ -660,16 +655,6 @@ document.querySelectorAll(".member-photo-input").forEach((input) => {
   });
 });
 
-const printButton = document.querySelector(".print-button");
-if (printButton) printButton.addEventListener("click", () => window.print());
-const backToTop = document.querySelector(".back-to-top");
-if (backToTop) backToTop.addEventListener("click", () => {
-  if (window.siteLenis) window.siteLenis.scrollTo(0, { duration: 1.1 });
-  else window.scrollTo({ top: 0, behavior: "smooth" });
-});
-window.addEventListener("scroll", updateHeaderState, { passive: true });
-updateHeaderState();
-
 const menuToggle = document.querySelector(".menu-toggle");
 const primaryNav = document.querySelector("#primary-nav");
 if (menuToggle && primaryNav) menuToggle.addEventListener("click", () => {
@@ -685,6 +670,19 @@ if (primaryNav && menuToggle) primaryNav.addEventListener("click", (event) => {
     menuToggle.setAttribute("aria-label", "Buka menu");
   }
 });
+
+const backToTopButton = document.querySelector(".back-to-top");
+if (backToTopButton) {
+  const updateBackToTopVisibility = () => {
+    backToTopButton.classList.toggle("is-visible", window.scrollY > 520);
+  };
+  window.addEventListener("scroll", updateBackToTopVisibility, { passive: true });
+  backToTopButton.addEventListener("click", () => {
+    if (window.siteLenis) window.siteLenis.scrollTo(0, { duration: 1.1 });
+    else window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+  updateBackToTopVisibility();
+}
 
 const themeToggle = document.querySelector(".theme-toggle");
 if (themeToggle) themeToggle.addEventListener("click", () => {
@@ -706,39 +704,17 @@ try {
   console.error("Preferensi tema tidak dapat dibaca.", error);
 }
 
-const navLinks = [...document.querySelectorAll(".primary-nav a")];
-const navSections = navLinks
-  .map((link) => ({ link, section: document.querySelector(link.getAttribute("href")) }))
-  .filter(({ section }) => section);
-function setCurrentSection(sectionId) {
-  navLinks.forEach((link) => {
-    const isCurrent = link.getAttribute("href") === `#${sectionId}`;
-    link.classList.toggle("is-current", isCurrent);
-    if (isCurrent) link.setAttribute("aria-current", "location");
-    else link.removeAttribute("aria-current");
-  });
-}
-if (window.location.hash && document.querySelector(window.location.hash)) {
-  setCurrentSection(window.location.hash.slice(1));
-}
-if ("IntersectionObserver" in window && navSections.length > 0) {
-  const sectionObserver = new IntersectionObserver((entries) => {
-    const visibleSection = entries
-      .filter((entry) => entry.isIntersecting)
-      .sort((first, second) => first.boundingClientRect.top - second.boundingClientRect.top)[0];
-    if (visibleSection) setCurrentSection(visibleSection.target.id);
-  }, { rootMargin: "-25% 0px -65% 0px" });
-  navSections.forEach(({ section }) => sectionObserver.observe(section));
-}
+const welcomeScreen = document.querySelector("#welcome-screen");
+const websiteContent = document.querySelector("#website-content");
+const welcomeEnter = document.querySelector("#welcome-enter");
 
 function splitHeadingWords(element) {
-  if (!element || element.dataset.wordsSplit === "true") return;
-  element.dataset.wordsSplit = "true";
   const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
   const textNodes = [];
   while (walker.nextNode()) {
     if (walker.currentNode.textContent.trim()) textNodes.push(walker.currentNode);
   }
+
   textNodes.forEach((textNode) => {
     const fragment = document.createDocumentFragment();
     textNode.textContent.split(/(\s+)/).forEach((part) => {
@@ -764,27 +740,41 @@ function initPageAnimations() {
       duration: 1.05,
       easing: (value) => 1 - Math.pow(1 - value, 4),
       smoothWheel: true,
+      anchors: false,
       wheelMultiplier: .9,
       touchMultiplier: 1.15
     });
     window.siteLenis = lenis;
-    lenis.on("scroll", () => {
-      if (window.ScrollTrigger) window.ScrollTrigger.update();
-    });
-    const lenisFrame = (time) => {
-      lenis.raf(time);
+
+    if (window.ScrollTrigger) {
+      lenis.on("scroll", () => window.ScrollTrigger.update());
+    }
+
+    if (window.gsap) {
+      window.gsap.ticker.add((time) => lenis.raf(time * 1000));
+      window.gsap.ticker.lagSmoothing(0);
+    } else {
+      const lenisFrame = (time) => {
+        lenis.raf(time);
+        requestAnimationFrame(lenisFrame);
+      };
       requestAnimationFrame(lenisFrame);
-    };
-    requestAnimationFrame(lenisFrame);
+    }
 
     document.querySelectorAll('a[href^="#"]:not([href="#"])').forEach((link) => {
       link.addEventListener("click", (event) => {
-        const target = document.querySelector(link.getAttribute("href"));
+        const target = document.getElementById(link.hash.slice(1));
         if (!target) return;
         event.preventDefault();
-        lenis.scrollTo(target, { offset: -76, duration: 1.1 });
+        window.history.pushState(null, "", link.hash);
+        lenis.scrollTo(target, {
+          offset: window.innerWidth <= 700 ? -66 : -76,
+          duration: 1.1
+        });
       });
     });
+  } else {
+    console.error("Lenis tidak tersedia; smooth scroll tidak dapat diaktifkan.");
   }
 
   if (window.gsap && window.ScrollTrigger) {
@@ -794,8 +784,7 @@ function initPageAnimations() {
     );
     headings.forEach((heading) => {
       splitHeadingWords(heading);
-      const words = heading.querySelectorAll(".gsap-word");
-      window.gsap.from(words, {
+      window.gsap.from(heading.querySelectorAll(".gsap-word"), {
         y: 48,
         opacity: 0,
         rotationX: 18,
@@ -810,7 +799,8 @@ function initPageAnimations() {
         }
       });
     });
-
+  } else {
+    console.error("GSAP atau ScrollTrigger tidak tersedia; animasi judul tidak dapat diaktifkan.");
   }
 
   import("https://cdn.jsdelivr.net/npm/motion@12.23.24/+esm")
@@ -819,12 +809,9 @@ function initPageAnimations() {
         ".page-link-card, .service-card, .member-card, .gallery-item, .vision-card, .mission-card"
       );
       cards.forEach((card) => {
-        card.style.willChange = "transform";
-        if (typeof inView === "function") {
-          inView(card, () => {
-            animate(card, { opacity: [0, 1], y: [24, 0] }, { duration: .55, easing: "ease-out" });
-          }, { amount: .18 });
-        }
+        inView(card, () => {
+          animate(card, { opacity: [0, 1], y: [24, 0] }, { duration: .55, easing: "ease-out" });
+        }, { amount: .18 });
         card.addEventListener("mouseenter", () => {
           animate(card, { y: -6, scale: 1.012 }, { duration: .22, easing: "ease-out" });
         });
@@ -833,10 +820,17 @@ function initPageAnimations() {
         });
       });
     })
-    .catch((error) => console.warn("Animasi Motion tidak dapat dimuat.", error));
+    .catch((error) => console.error("Motion gagal dimuat; animasi card tidak dapat diaktifkan.", error));
 }
 
-initPageAnimations();
+if (welcomeScreen && websiteContent && welcomeEnter) {
+  welcomeEnter.addEventListener("click", () => {
+    welcomeScreen.hidden = true;
+    websiteContent.hidden = false;
+    document.querySelector("#konten").focus();
+    window.requestAnimationFrame(initPageAnimations);
+  });
+}
 
 window.addEventListener("beforeunload", () => {
   galleryImageUrls.forEach((url) => URL.revokeObjectURL(url));
