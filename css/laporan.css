@@ -122,6 +122,12 @@ h1, h2, h3 { font-family: "Manrope", sans-serif; }
 .page-link-copy small { margin-top: 5px; color: var(--muted); font-size: 10px; }
 .page-link-arrow { color: var(--accent); font-size: 18px; text-align: right; }
 .section-heading > .text-link { margin-bottom: 8px; font-size: 11px; }
+.internship-background { margin-bottom: 76px; }
+.internship-background-heading { margin-bottom: 24px; }
+.internship-background-heading .eyebrow { margin-bottom: 10px; }
+.internship-background-heading h2 { margin: 0; font-size: clamp(28px, 3.2vw, 39px); font-weight: 600; letter-spacing: -.055em; line-height: 1.16; }
+.internship-background-heading h2 span { color: var(--accent); }
+.internship-background-copy p { margin: 0; padding: 24px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--muted); font-size: 12px; line-height: 1.85; text-align: justify; }
 .internship-goals { margin-bottom: 76px; }
 .internship-goals-heading { margin-bottom: 24px; }
 .internship-goals-heading .eyebrow { margin-bottom: 10px; }
@@ -378,6 +384,7 @@ body.light-mode .button-primary { color: #fff; }
   .section-heading h1, .section-heading h2, .student-intro h1, .student-intro h2 { font-size: 39px; }
   .page-link-grid { grid-template-columns: 1fr; }
   .company-grid { grid-template-columns: 1fr; gap: 32px; }
+  .internship-background { margin-bottom: 58px; }
   .internship-goals { margin-bottom: 58px; }
   .internship-goals-grid { grid-template-columns: 1fr; }
   .internship-goal-card { min-height: 0; }

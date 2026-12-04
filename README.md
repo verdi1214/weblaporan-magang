@@ -8,7 +8,7 @@ Website laporan kegiatan magang untuk siswa kelas XI RPL SMKN 20 Jakarta di CIHO
 
 ## Nama Siswa
 
-Proyek ini disusun oleh lima siswa:
+Proyek ini disusun oleh:
 
 1. Lingga Wirya Prayata
 2. Muhammad Athar Fazhan
